@@ -2,7 +2,14 @@
 
 > Top-down: from a model of creation to a development process
 
-[中文](README.zh.md) | Install the skills: [INSTALL.md](INSTALL.md)
+[中文](README.zh.md) | [Deutsch](README.de.md) | Install the skills: [INSTALL.md](INSTALL.md)
+
+**TL;DR**
+
+- Creating software means reducing uncertainty across six stages. AI is worth the most early (requirements, design) and is most reliable in the middle (code, tests).
+- AI can judge, but it can't bear consequences and gives no signal when it's wrong: a person decides, AI proposes with evidence, and review runs in an independent context.
+- Seven principles, derived from five invariants that hold as long as AI only gets quantitatively stronger (sections 1 to 3); a set of agent skills puts them into practice (section 4).
+- Install: [INSTALL.md](INSTALL.md); usage: [Usage](#usage).
 
 I don't want a rulebook that needs patching every time a model gets better, so this text has two layers. The test is: if AI were ten times stronger, would the rule still hold? Rules that would are strategy and fill sections 1 to 3; rules that wouldn't are tactics and live in section 4. The test only covers quantitative change. If AI changes qualitatively, the strategy has to be derived again from scratch (section 5).
 
@@ -150,6 +157,20 @@ A few more things:
 | `branch-review` | Review a branch or PR, including the rating rules and risk matrix |
 | `pr-comments` | Triage PR comments and draft replies |
 | `retro` | How the system learns from experience |
+
+### Usage
+
+You rarely name a skill; the agent picks it from what you say. Typical prompts:
+
+| You say | What happens |
+| ------- | ------------ |
+| Open a chat on the ticket branch, or ask "where are we?" | `ai-dev-steps` creates the branch and the task folder (with `Status.md`) if needed and reports the step and next action |
+| Paste the ticket + "triage this" | `ticket-triage`: risk, hotspots, whether a concept is needed |
+| "write a concept" / "compare the approaches" | `concept`; once agreed, `adr` records the decision |
+| "why did we decide X?" | `adr` looks it up |
+| "check this branch" / "review PR #42" | `branch-review` runs a blind review in a sub-agent; you pick which findings get fixed |
+| "check the PR comments" | `pr-comments`: triage, local fixes, reply drafts |
+| "/retro" | `retro` turns this task's friction into proposed rule changes |
 
 ## 5. Change: quantitative and qualitative
 
